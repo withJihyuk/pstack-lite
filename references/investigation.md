@@ -1,14 +1,8 @@
-### Investigation
+# 조사와 기획
 
-**You own the answer. Plan, route, write.**
+1. 질문에 답할 수 있는 관찰 지점을 고른다. 사용자 입력에서 시작해 상태 변경, 저장, 응답과 화면 표시까지 필요한 경로를 추적한다.
+2. 현재 동작은 코드와 실행 결과로 확인한다. 설계 이유가 쟁점이면 해당 줄을 도입한 커밋과 당시 제약을 확인한다. 지금도 그 제약이 유효한지 구분한다.
+3. 남은 작업을 묻는 경우 요구사항과 구현·검증 상태를 대조한다. 출시를 막는 항목에는 실제로 실패하는 조건을 붙인다. 확인하지 못한 항목은 미구현으로 단정하지 않는다.
+4. 기획에서는 먼저 해소해야 할 불확실성과 선행 변경을 짚는다. 각 단계에 변경 대상과 완료를 판정할 관찰 결과를 붙인다. 선택한 구조가 이후 작업을 제약하면 [설계](architect.md)를 참고한다.
 
-Investigation requests are read-only. They produce a cited explanation or a recommendation, not a code change.
-
-1. Trace the code the question is about. For motivation questions, also route through the **why** skill.
-2. Throughput checkpoint stays one line: `throughput checkpoint: n/a, read-only investigation`.
-3. Produce the output (Overview / Key Concepts / How It Works / Where Things Live / Gotchas), or a recommendation with a tradeoffs table if the request is a decision between alternatives.
-4. Apply the **unslop** skill to the reply.
-
-No PR, no babysit, no `architect` unless the investigation precedes a code change. If it does, hand back to the user and re-route to Bug fix or Feature.
-
-**Reply:** the investigation output. For "are we sure?" answers, include your real judgment with reasons. Push back if the premise is wrong (see Autonomy).
+답변에는 결론을 뒷받침하는 파일 위치나 실행 결과를 남긴다. 질문의 전제가 틀렸다면 그 근거부터 제시한다.

@@ -1,16 +1,7 @@
-### Refactoring
+# 리팩터링
 
-**You own the contract. The structure changes. The behavior does not.** Distinct from Feature, which adds behavior, and Bug fix, which corrects it.
-
-If the cleanup reveals a missing feature or a real bug, split it out and ship the structural change first against the pinned contract. A redesign is allowed, but name it and route to Feature. Large or cross-cutting structural work belongs to the **figure-it-out** skill. This playbook is the focused-to-medium change.
-
-1. Pin the behavior contract first. Trace the affected subsystem to learn the contract, then write a characterization test, snapshot, or equivalence harness that captures current behavior before any structure moves. If the area has no coverage, write the pin before touching structure. Type check and lint are not a pin.
-2. Name the structure the code is missing per **principle-model-the-domain**. Boring code stays when the shape is already clear and local. The reshape must delete branches or invalid states, not add indirection.
-3. Name the target shape. State what the module layout, types, and call graph should be if built today (**principle-foundational-thinking**, **principle-redesign-from-first-principles**). If the target crosses a function boundary, run the **architect** skill for the shape before the move.
-4. Subtract before you add. Delete dead code, collapse one-caller wrappers, drop redundant validators, and remove orphan references before introducing the new shape (**principle-subtract-before-you-add**). The smallest change that reaches the target shape ships (**principle-laziness-protocol**). A speculative cleanup that "might help" gets reverted.
-5. Move in small behavior-preserving steps, each keeping the pin green. For API reshapes, migrate every caller and delete the old API in the same wave (**principle-migrate-callers-then-delete-legacy-apis**). No compatibility shims, no parallel old-and-new paths. Spot-check every rename against the actual files. Renames silently miss usages in strings, prose, and back-references. Delegate the mechanical edits to a subagent using your configured refactoring model (default `claude-opus-5-5-xhigh-fast`) with a specific scope (file paths, the names being moved, the behavior to hold). Pick each subagent's reasoning level for the job, per the Subagents section.
-6. Prove behavior is unchanged on the real artifact, not "it compiles" (**principle-prove-it-works**). For larger reshapes, run an equivalence check: a script that diffs old-vs-new outputs, a recorded baseline replayed against the new code, or a smoke run on the matching surface via the relevant control skill.
-7. Confirm the change is worth keeping. The success measure is reduced reader load (**principle-minimize-reader-load**). If the diff does not lower reader load somewhere, revert it.
-8. Rebase into small ordered commits. A subtraction commit, then the reshape, then any follow-on cleanup. Shape them with the **sequence-verifiable-units** principle skill, so each behavior-preserving slice stays green before the next. Run **Opening a PR**.
-
-**Reply:** the structure that changed, the pin you held it against, the equivalence proof, the reader-load delta, what shipped and what got reverted. No new behavior.
+1. 보존할 계약을 먼저 고정한다. 같은 입력에서 반환값, 오류, 저장된 상태, 외부 효과를 비교할 테스트나 실행 결과를 준비한다.
+2. 호출부에서 따라가야 하는 계층, 숨은 상태, 중복된 분기를 찾는다. 쓰이지 않는 경로를 제거한 뒤 남은 구조를 평가한다. 새 추상화가 줄이는 복잡성을 설명할 수 없다면 생략한다.
+3. 제거와 재구성을 따로 검증한다. 내부 API 교체는 호출부를 함께 이전하고 문자열 참조, 설정, 문서까지 확인한 뒤 이전 경로를 삭제한다. 외부 소비자가 있으면 호환 범위를 먼저 확인한다.
+4. 처음 고정한 사례를 다시 실행해 변경 전후를 비교한다. 출력이 같아도 외부 요청이 두 번 발생하면 계약이 달라진 것이다. 새로 발견한 버그는 동작 변경으로 분리한다.
+5. 대표 호출부에서 결과까지 다시 따라간다. 읽는 사람이 알아야 할 규칙이나 이동할 파일이 오히려 늘었다면 구조를 단순화한다.

@@ -1,21 +1,7 @@
-### Feature
+# 기능 구현
 
-**You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
-
-1. Trace the affected subsystem.
-2. `architect` for the shape.
-3. Write the throughput checkpoint as four todo items. A dimension that genuinely does not apply (single file, no fan-out) keeps its item with `n/a: <reason>` rather than being dropped:
-   - **Blocking first steps.** Gates run before fan-out.
-   - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.
-   - **Shared mutable state.** Default to splitting the target (the **separate-before-serializing-shared-state** principle skill). Serialize only for real invariants.
-   - **Smallest safe decomposition.** If one worker is best, name why.
-4. Delegate code-writing to a subagent using your configured feature model (default `claude-opus-5-5-xhigh-fast`) with a specific scope (file paths, named data shape and its organizing structure per **principle-model-the-domain**, a state machine over scattered booleans, a table/registry over branching, a typed model over repeated shape assumptions, chosen before the delegate writes logic, and success criteria). Pick each subagent's reasoning level for the job, per the Subagents section. When the implementation admits multiple valid shapes (error handling, abstraction layer, test structure), delegate via the **arena** skill instead so the runners surface the alternatives and the cross-judge guards the pick. Mandatory: no skip-with-reason escape, and Laziness Protocol does not override it (the gain is review separation, not lines saved). A subagent forbidden to spawn satisfies this by owning the diff directly with the same review separation. No "standing by" reply that waits on a nested agent. Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
-5. Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass. Flag it.
-6. Rebase into small, ordered commits. Stack follow-ups.
-   Use the **sequence-verifiable-units** principle skill, building, verifying, and committing each small unit before the next.
-7. If the design is contested, `interrogate` before shipping.
-8. Run **Opening a PR**.
-
-Code-coupled work (one feature, one migration) goes to a single owner with the checkpoint inline. That owner fans out internally after the blocking phase. Parent-level fan-out is for slices that produce independent artifacts (audits, cross-subsystem investigations, competing experiments). Rewrite the checkpoint at phase boundaries. Spawn a fresh owner rather than chaining interrupts.
-
-**Reply:** what you built, what you chose and why, the throughput checkpoint, open decisions. Tables for design alternatives.
+1. 입력, 결과, 실패 시 보존할 상태를 구체적인 사례로 정한다. 계약이 달라지면 [설계](architect.md)에서 소유권부터 결정한다.
+2. 여러 영역에 걸치면 먼저 합의할 계약, 독립 작업, 같은 대상을 쓰는 작업을 구분한다. 공유 쓰기는 [분리 원칙](principle-separate-before-serializing-shared-state.md)을 따른다. 서로 강하게 결합된 변경은 한 담당자가 끝까지 맡는다.
+3. 한 가지 실제 사용 사례를 입력부터 결과까지 연결해 확인한다. 공통 코드가 달라지면 기존 소비자도 같은 조건에서 확인한다. 외부 입력은 경계에서 검증하고 내부에서는 검증된 값을 전달한다.
+4. 실패가 호출자에게 어떻게 전달되고 사용자가 어떻게 복구하는지 확인한다. 중복 제출이나 중단 후 재실행이 가능하면 [재시도 원칙](principle-make-operations-idempotent.md)을 적용한다.
+5. UI 변경은 실제 화면에서 성공·실패 흐름을 확인하고 모바일, 테마, 키보드로 범위를 넓힌다. API 변경은 응답을 읽는 쪽까지 검증한다.

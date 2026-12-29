@@ -1,11 +1,13 @@
----
-name: architect
-description: "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape."
-disable-model-invocation: true
----
+# 설계
 
-# Architect
+변경이 닿는 시스템을 추적하고 구현을 결정짓는 타입, 함수 시그니처, 모듈 경계를 먼저 그린다. 기존 패턴으로 충분하면 그대로 쓴다.
 
-Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
+구조를 선택해야 한다면 서로 다른 두 안에 같은 사용 사례와 실패 사례를 대입한다.
 
-For a large or contested design, run the **arena** skill instead of sketching alone.
+- 각 상태의 원본은 어디에 있고 누가 갱신하는가? 다른 값으로 계산되는 상태를 또 저장하는가?
+- 같은 작업을 수행하는 경로가 여럿인가? 호출자가 내부 순서나 복구 규칙을 알아야 하는가?
+- 불가능한 상태 조합을 만들 수 있는가? 전이가 중요하면 상태와 허용된 전이를 함께 모델링한다. 규칙의 차이가 데이터뿐이면 표로 표현한다.
+
+예를 들어 주문 요청이 시간 초과되면 서버의 처리 여부는 아직 모른다. 이때 실패로 확정하는 설계와 처리 상태를 다시 조회하는 설계에서 재시도 결과를 비교한다. [재시도 원칙](principle-make-operations-idempotent.md)을 적용한다.
+
+우회 처리가 여러 호출부에 반복되면 책임을 둘 경계를 다시 정한다. 실제 선택을 바꾼 제약과 포기한 이점을 기록한다.

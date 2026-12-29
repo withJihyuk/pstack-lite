@@ -1,25 +1,7 @@
-### Perf issue
+# 성능 개선
 
-**You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring.
+[측정 기준](benchmark-checklist.md)에 맞춰 기준값과 실제 병목을 확보한다. 프로파일에서 비용이 큰 경로를 코드에 연결한다.
 
-1. Capture a baseline trace via the matching control skill. Vet the baseline, and each later number, with the **benchmark-checklist** skill.
-2. Trace the code to ground hypotheses. Don't claim a perf ceiling without running it first.
-   Try the performance mantras in order, cheapest first:
-   1. Don't do it. Stop work whose result nothing uses rather than cheapening it.
-   2. Do it, but don't do it again.
-   3. Do it less.
-   4. Do it later.
-   5. Do it when they're not looking.
-   6. Do it concurrently.
-   7. Do it cheaper.
+다음 순서로 비용을 줄일 여지를 찾는다. 결과를 쓰지 않는 작업 제거 → 중복 실행 제거 → 처리량 축소 → 필요한 시점으로 지연 → 사용자가 기다리는 경로 밖으로 이동 → 독립 작업 병렬화 → 개별 연산 최적화.
 
-   When an earlier mantra meets the target, stop.
-3. Plan the fix from the trace. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured perf-issue model (default `claude-opus-5-5-xhigh-fast`). Pick each subagent's reasoning level for the job, per the Subagents section. Review the diff. Capture a post-fix trace.
-   Apply the **sequence-verifiable-units** principle skill, verifying each attempt before trying the next.
-4. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass. Flag it.
-5. Cite the measurement in the PR.
-6. Run **Opening a PR**.
-
-For sustained improvement against a metric rather than a one-off fix, use the Hillclimb playbook (`playbooks/hillclimb.md`).
-
-**Reply:** baseline number, post-fix number, delta, artifact path.
+한 번에 하나의 가설을 바꾸고 같은 조건으로 측정한다. 목표를 달성하면 멈춘다. 결과에는 전후 수치, 차이, 측정 조건, 재현 방법을 남긴다.

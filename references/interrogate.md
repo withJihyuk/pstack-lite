@@ -1,31 +1,8 @@
----
-name: interrogate
-description: "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive."
-disable-model-invocation: true
----
+# 반례 검증
 
-# Interrogate
+요청한 범위와 의도한 결과를 먼저 확정한다. 브랜치 전체가 대상이면 기준 브랜치와 갈라진 지점부터 현재 작업 트리까지 살핀다.
 
-Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not apply fixes.
-
-## Frame
-
-The scope is what the user names. Otherwise it is the branch diff from its merge base with the base branch, through the working tree. State the intent with the **in-your-own-words** skill, from the user's message, the commits, and the PR description. Ask the user when the intent is unclear.
-
-## Fan out
-
-Run Phase A steps 3 and 4 and Phase B of the **arena** skill, with four changes. Read the `interrogate reviewers` line in place of `arena runners`. Copy the scope's uncommitted changes into each worktree. Spawn each adversary as `generalPurpose`. In place of the arena task and rationale, give each adversary the scope, the intent, and this brief:
-
-> Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
-
-## Verify
-
-Verify each finding per arena Phase F by rerunning its command. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause.
-
-Skip arena Phases C, D, and E. Adversaries find different failures, so the verdict keeps every verified finding, not one adversary's list.
-
-## Output
-
-- **Intent**: the restatement.
-- **Findings**: for each verified finding, the command, its output, how it breaks the intent, and the adversaries that found it. Say "no verified findings" when none survive.
-- **Dropped**: for each adversary, the count of dropped findings and why.
+1. 요구사항을 깨는 구체적인 입력이나 순서를 찾는다. 정상 경로만 읽지 말고 중복 요청, 부분 실패, 이전 버전의 입력 등 변경과 관련 있는 사례를 고른다.
+2. 실제 코드에서 최소 재현을 실행한다. 설계 단계라면 기존 코드에서 전제를 시험하거나 격리된 실험으로 확인한다. 외부 상태를 바꾸는 실험은 안전한 환경에서만 수행한다.
+3. 별도 리뷰 결과가 있으면 재현 명령을 직접 다시 실행한다. 결과가 실제 요구를 위반하는지 확인하고 같은 원인의 지적을 합친다.
+4. 확인된 결함부터 영향순으로 위치, 실패 조건, 기대와 실제 결과를 제시한다. 코드상 위험과 재현된 결함을 구분한다. 결함을 찾지 못했으면 검사 범위와 공백을 밝힌다.

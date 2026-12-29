@@ -1,15 +1,7 @@
-### Bug fix
+# 디버깅
 
-**You own this task. Plan, review, verify.** Delegate investigation and the fix to subagents, stay in the lead. Pick each subagent's reasoning level for the job, per the Subagents section.
-
-Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspenders that "might help" is a hypothesis, not a fix. It does not ship. When evidence refutes a hypothesis, revert what it motivated. The smallest change the evidence justifies ships, nothing more.
-
-1. Reproduce it yourself on the matching surface via the control skill (Non-negotiables), even when a debug or instrumentation protocol says to ask the user to reproduce. Ask the user only with a stated, specific reason the control surface cannot reach the target, and only after driving it as far as it goes. If it won't reproduce directly, synthesize the trigger, tighten conditions, or instrument until it fires.
-2. Binary-search the cause. Form the candidate hypotheses, then rule them out until one survives. Seed them with a trace of the affected subsystem and the **why** skill for regression history. Each pass, take the split that cuts the most remaining problem space, get runtime evidence, eliminate. When program state is unclear, add instrumentation or logging and read it as the code runs. Don't guess. Drive a long or stubborn hunt with Cursor's `/loop` command. Confirm the surviving *mechanism* with runtime evidence before step 3's `architect` or an `interrogate` fan-out.
-3. Plan the fix. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured bug-fix model (default `claude-opus-5-5-xhigh-fast`) with a specific scope.
-4. Verify on the same surface. The original repro now passes. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence.
-5. Stage the commits so the failing repro lands before the fix in git history. See the **tdd** skill for the failing-test-first cadence when the bug has a cheap local test path. Skip it when the test would be expensive, integration-heavy, or unclear.
-   This is the canonical **sequence-verifiable-units** principle skill, the failing test first and the fix on top.
-6. Run **Opening a PR**.
-
-**Reply:** what was broken, root cause, fix, how you verified. Paste failing-then-passing repro output verbatim.
+1. 증상이 나온 환경에서 입력, 시작 상태, 기대값과 실제 결과를 고정한다. 불규칙하면 시간 순서와 요청 경계를 기록한다. 재현이 어려우면 조건을 좁히거나 관찰 지점을 추가한다.
+2. 가능한 원인을 구분할 관찰을 고른다. 예를 들어 저장 후 화면이 오래된 값을 표시하면 저장 직후 읽기 응답을 확인해 서버 데이터와 화면 갱신 중 어디를 추적할지 정한다.
+3. 잘못된 값이 처음 만들어지는 지점까지 범위를 줄인다. 두 시도가 같은 전제에서 실패하면 그 전제를 직접 검사한다. 기각한 가설 때문에 추가한 임시 코드와 로그는 제거한다.
+4. 저렴하게 재현할 수 있으면 수정 전에 회귀 테스트가 예상한 이유로 실패하는지 확인한다. 확인된 원인에 필요한 만큼 수정한다.
+5. 처음과 같은 입력과 환경에서 다시 실행한다. 인접한 정상 사례도 확인한다. 단위 테스트만 통과했다면 실제 환경에서 남은 확인 사항을 밝힌다.
