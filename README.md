@@ -1,8 +1,20 @@
-# pstack-lite
+# Pstack Lite
 
-GitHub 이슈를 기준으로 개발 작업을 나누고, 구현과 리뷰, 검증을 각각 다른 담당자에게 맡기는 Codex 스킬이다. [SKILL.md](SKILL.md)에서 작업별 지침을 선택한다. 담당자 배정 기준과 역할별 모델·추론 강도는 [에이전트 운영](references/agents.md)에서 관리한다.
+GitHub 이슈의 완료 조건을 바탕으로 변경을 계획하고, 구현자와 독립된 리뷰어·검증자가 같은 변경본을 확인하는 Codex 스킬이다.
 
-평소에는 변경 범위 안에서 코드와 문서, 검증 절차를 함께 정리한다. [저장소 유지 관리](references/maintenance.md)는 요청한 범위만 점검하며, 점검만 요청하면 발견한 문제와 근거를 보고하는 데서 끝난다.
+## 사용
+
+스킬을 설치한 뒤 `$pstack-lite`와 함께 작업 대상과 원하는 결과를 지정한다. 기존 PR을 검토할 때는 PR 번호를, 구현할 때는 관련 이슈나 기대 동작을 제공하면 된다.
+
+- **조사·리뷰·점검**은 저장소를 변경하지 않고 근거와 미확인 범위를 보고한다.
+- **구현**은 기본적으로 검증한 변경을 `develop` 대상 PR로 전달한다. 로컬 검증까지만 진행하도록 범위를 지정할 수도 있다. 병합과 배포는 별도 요청이 필요하다.
+- **저장소 정리**는 지정한 영역만 다룬다. 일반 개발에서는 변경의 영향을 받는 곳만 확인한다.
+
+## 적용 환경
+
+[진입 지침](SKILL.md)에서 작업별 절차를 선택한다. [역할과 모델](references/agents.md)은 독립적인 서브에이전트 실행을, [브랜치 정책](references/workflow.md)은 GitHub Issues와 `main`·`develop`을 사용하는 프로젝트를 전제로 한다. 다른 환경에 적용할 때는 이 두 문서의 기본값을 먼저 확인한다.
+
+## 출처
 
 [Cursor pstack](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack)의 [원본 문서 12개](https://github.com/withJihyuk/pstack-lite/commit/748548b)를 [조사와 계획](references/plan.md), [코드 변경](references/change.md), [리뷰와 검증](references/review.md)으로 통합했다. [이슈와 브랜치 운영](references/workflow.md)은 [우아한형제들의 Git-flow 사례](https://techblog.woowahan.com/2553/)를 바탕으로 정리했다.
 
