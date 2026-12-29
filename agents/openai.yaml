@@ -2,4 +2,4 @@ interface:
   display_name: "Pstack Lite"
   short_description: "GitHub 이슈 기반 개발과 독립 코드 리뷰, 검증 및 저장소 점검"
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
